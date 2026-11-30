@@ -119,7 +119,7 @@ measurements, the fix and the levers that were ruled out.
 Needs oss-cad-suite, the nextpnr-himbaechel fork built against a regenerated
 GW5AST-138C database, and the apicula fork. The defaults are this machine's:
 
-- `NEXTPNR_BUILD=/home/vash/tools/nextpnr-mathieufro`
+- `NEXTPNR_BUILD=/run/media/vash/GIT/Tang-Build/toolchain/nextpnr-mathieufro`
 - `APICULA_FORK=/run/media/vash/GIT/apicula-mathieufro`
 
 The flow refuses to pack a netlist with setup or hold violations, and one seed

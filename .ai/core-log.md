@@ -1769,3 +1769,35 @@ Deploy `build/seed-3/open/tinymaps.f2ce7db24819.bin` when the board is free, the
 - User Test: NOT RUN
 
 ---
+
+## 52 COMMIT Unreleased 2026-11-30T16:53:14-07:00
+
+#### Coming From:
+
+Unreleased 731ed7c
+
+#### Purpose:
+
+Move the open-flow toolchain paths out of `/home/vash` into the shared `Tang-Build/toolchain`, at the operator's direction that nothing TinyTang builds from a home directory.
+
+#### Outcome:
+
+TinyMaps's open-flow build and place-and-route scripts now resolve their tools from the shared `Tang-Build/toolchain`. `tools/maps_open/build.sh` and `tools/maps_open/pnr.sh` each gain a preamble that finds the repository root with `git rev-parse --show-toplevel` and steps to `../Tang-Build/toolchain` from there, so it holds whether a script sits one level below the root or two, which matters here because both live in `tools/maps_open/`; `TANG_TOOLS` overrides the lot. The defaults for `NEXTPNR_BUILD`, `PY` and `PYDEPS` now name `$tang_tools` instead of `/home/vash/tools/nextpnr-mathieufro`, `/home/vash/oss-cad-suite/py3bin/python3` and `/home/vash/tools/pydeps`, both scripts parse, and each was checked by evaluating its own expression to the real directory rather than by reading it. `README.md`'s recorded `NEXTPNR_BUILD` example now names the shared path. Two files in the working tree were deliberately not committed: `tools/_probe_stretch.py` is an untracked scratch probe naming `/home/vash/4.png`, an image on the operator's Desktop rather than a toolchain, and `.codewhale/` is harness state. No build or board work was done this cycle, so the project's outstanding map-quality items are unchanged. `.ai/core.md` was not changed. The core-syntax audit re-read `.ai/core.md` and `.ai/core-syntax.md`, inspected the complete `.ai/` diff, confirmed `.ai/core.md` unchanged and that no settled log entry was altered, checked this entry's six sections and their canonical order, prose in Outcome and Next Steps, allowed Status values, and that the log holds 52 of the 100 entries the ring buffer allows.
+
+#### Next Steps:
+
+Tiny89 is the last repository with toolchain paths in `/home/vash`, after which `/home/vash/tools`, `/home/vash/oss-cad-suite`, `/home/vash/.cache/tangcore-dev` and `/home/vash/.cache/tang-phosphor-dev` can be deleted, which is what completes the operator's direction; the two cache trees want relocating with verification, the QEMU one needing a rebuild or prefix rewrite rather than a bare move.
+
+#### Files Modified:
+
+- README.md
+- tools/maps_open/build.sh
+- tools/maps_open/pnr.sh
+
+#### Status:
+
+- Build: N/A
+- Deployment: N/A
+- User Test: N/A
+
+---

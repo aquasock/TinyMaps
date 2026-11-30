@@ -32,6 +32,10 @@
 # bitstream that did not boot on hardware (2026-10-09), so it is not carried
 # here; this script builds the plain configuration that boots VGA.
 set -euo pipefail
+
+# Toolchains live in the shared Tang-Build checkout beside this repository;
+# TANG_TOOLS (or OSS_CAD_SUITE / NEXTPNR_BUILD / PYDEPS) overrides.
+tang_tools=${TANG_TOOLS:-$(cd -- "$(git -C "$(dirname -- "${BASH_SOURCE[0]}")" rev-parse --show-toplevel 2>/dev/null)/../Tang-Build/toolchain" 2>/dev/null && pwd)}
 export LC_ALL=C
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -61,7 +65,7 @@ if [[ -z ${SYNTH_DESKTOP_NO_ENV:-} ]]; then
 fi
 
 # The fork's nextpnr, not the suite's -- see the header.
-default_nextpnr=/home/vash/tools/nextpnr-mathieufro/nextpnr-himbaechel
+default_nextpnr=$tang_tools/nextpnr-mathieufro/nextpnr-himbaechel
 nextpnr=${NEXTPNR_HIMBAECHEL:-$default_nextpnr}
 case $nextpnr in
     */oss-cad-suite/*)

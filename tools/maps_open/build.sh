@@ -5,7 +5,7 @@
 #
 #   tools/maps_open/build.sh <design-tree> [out-dir]
 #
-#   NEXTPNR_BUILD  nextpnr-himbaechel fork  (default /home/vash/tools/nextpnr-mathieufro)
+#   NEXTPNR_BUILD  nextpnr-himbaechel fork  (default $tang_tools/nextpnr-mathieufro)
 #   APICULA_FORK   fork apycula             (default /run/media/vash/GIT/apicula-mathieufro)
 #   NEXTPNR_SEED   placement seed           (default 1)
 #
@@ -23,6 +23,10 @@
 #
 # SPDX-License-Identifier: MIT
 set -euo pipefail
+
+# Toolchains live in the shared Tang-Build checkout beside this repository;
+# TANG_TOOLS (or OSS_CAD_SUITE / NEXTPNR_BUILD / PYDEPS) overrides.
+tang_tools=${TANG_TOOLS:-$(cd -- "$(git -C "$(dirname -- "${BASH_SOURCE[0]}")" rev-parse --show-toplevel 2>/dev/null)/../Tang-Build/toolchain" 2>/dev/null && pwd)}
 export LC_ALL=C
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -33,11 +37,11 @@ tree=$(cd "$tree" && pwd)
 out=${out:-$tree/.open-fs}
 
 A=${APICULA_FORK:-/run/media/vash/GIT/apicula-mathieufro}
-NPNR=${NEXTPNR_BUILD:-/home/vash/tools/nextpnr-mathieufro}
+NPNR=${NEXTPNR_BUILD:-$tang_tools/nextpnr-mathieufro}
 SEED=${NEXTPNR_SEED:-1}
 export NEXTPNR_SEED=$SEED
-PY=${PY:-/home/vash/oss-cad-suite/py3bin/python3}
-PYDEPS=${PYDEPS:-/home/vash/tools/pydeps}
+PY=${PY:-$tang_tools/oss-cad-suite/py3bin/python3}
+PYDEPS=${PYDEPS:-$tang_tools/pydeps}
 DEVICE_FAMILY="GW5AST-138C"
 
 log() { printf '%s\n' "$*" >&2; }
