@@ -1801,3 +1801,35 @@ Tiny89 is the last repository with toolchain paths in `/home/vash`, after which 
 - User Test: N/A
 
 ---
+
+## 53 COMMIT Unreleased 2026-11-30T17:05:47-07:00
+
+#### Coming From:
+
+Unreleased 796f94d
+
+#### Purpose:
+
+Repair the suite fallbacks that entry 52 missed, which named `$HOME/oss-cad-suite` and so broke when that bundle was deleted.
+
+#### Outcome:
+
+Entry 52 searched for `/home/vash` and not for `$HOME`, so all three `tools/maps_open` scripts still looped over `$HOME/oss-cad-suite/environment`, `pnr.sh` also defaulted `PYTHONHOME` there, and `synth.sh` had no `tang_tools` preamble at all because the first pass only touched `build.sh` and `pnr.sh`. All three now define `tang_tools`, `OSS_CAD_SUITE`, `NEXTPNR_BUILD`, `GOWINHOME` and `PYDEPS` from the shared `Tang-Build/toolchain`, using `git rev-parse --show-toplevel` so the resolution holds at any script depth, and the fallbacks name `$OSS_CAD_SUITE`; all three parse and each derivation was evaluated to the real directory. The untracked `tools/_probe_stretch.py` was again left alone, being a scratch probe naming an image on the operator's Desktop rather than a toolchain, as was `.codewhale/`. `.ai/core.md` was not changed. The core-syntax audit re-read `.ai/core.md` and `.ai/core-syntax.md`, inspected the complete `.ai/` diff, confirmed `.ai/core.md` unchanged and that no settled log entry was altered, checked this entry's six sections and their canonical order, prose in Outcome and Next Steps, allowed Status values, and that the log holds 53 of the 100 entries the ring buffer allows.
+
+#### Next Steps:
+
+The project's outstanding map-quality items are unchanged. Five repositories in this ecosystem remain broken by the same deletion and await the operator's decision: TinyNES, TinyGBC, TinyGBA, TinySNES and TinyPhosphor.
+
+#### Files Modified:
+
+- tools/maps_open/build.sh
+- tools/maps_open/pnr.sh
+- tools/maps_open/synth.sh
+
+#### Status:
+
+- Build: N/A
+- Deployment: N/A
+- User Test: N/A
+
+---

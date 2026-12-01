@@ -17,6 +17,9 @@
 # Tang-Build's OPEN-FLOW-DESKTOP.md explains what this does and why.
 set -euo pipefail
 
+tang_tools=${TANG_TOOLS:-$(cd -- "$(git -C "$(dirname -- "${BASH_SOURCE[0]}")" rev-parse --show-toplevel 2>/dev/null)/../Tang-Build/toolchain" 2>/dev/null && pwd)}
+OSS_CAD_SUITE=${OSS_CAD_SUITE:-$tang_tools/oss-cad-suite}
+
 # comm(1) needs byte order, and sort(1) defaults to the locale's collation.
 export LC_ALL=C
 
@@ -36,7 +39,7 @@ tree=$(cd "$tree" && pwd)
 # may not ship the gowin cell library at all.  Set SYNTH_DESKTOP_NO_ENV=1 to
 # use whatever yosys is already on PATH.
 if [[ -z ${SYNTH_DESKTOP_NO_ENV:-} ]]; then
-    for env in "$HOME/oss-cad-suite/environment" /opt/oss-cad-suite/environment; do
+    for env in "$OSS_CAD_SUITE/environment" /opt/oss-cad-suite/environment; do
         [[ -f $env ]] && { source "$env"; break; }
     done
 fi
